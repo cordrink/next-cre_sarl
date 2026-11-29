@@ -1,69 +1,128 @@
 import Image from "next/image";
+import Link from "next/link";
+import { chiffres, references, site } from "@/lib/site";
+import { poles } from "@/lib/poles";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden bg-brand-dark text-white">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/realisations/btp-dalot.webp"
+          alt=""
+          fill
           priority
+          sizes="100vw"
+          className="-z-10 object-cover opacity-35"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+        <div className="mx-auto max-w-6xl px-4 py-24 md:py-32">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent">{site.tagline}</p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
+            Construire, étudier et équiper vos projets au Cameroun
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-2xl text-lg text-white/85">
+            Depuis 2015, {site.name} met ses ingénieurs et techniciens au service des entreprises et institutions :
+            génie civil, topographie, études techniques, télécommunications et maintenance industrielle.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/contact/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-110">
+              Demander un devis
+            </Link>
+            <Link href="/realisations/" className="rounded-full border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">
+              Voir nos réalisations
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Chiffres clés */}
+      <section className="border-b border-black/5 bg-surface">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 md:grid-cols-4">
+          {chiffres.map((c) => (
+            <div key={c.label}>
+              <p className="text-3xl font-bold text-brand">{c.valeur}</p>
+              <p className="text-sm text-muted">{c.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Présentation */}
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
+        <div>
+          <h2 className="text-3xl font-bold text-brand">Qui sommes-nous ?</h2>
+          <p className="mt-4 text-muted">
+            {site.fullName} ({site.name}) est une entreprise camerounaise pluridisciplinaire basée à Maroua. Notre talent :
+            faire rimer qualité du service, rendement et respect des délais.
+          </p>
+          <p className="mt-4 text-muted">
+            Notre équipe assure l&apos;étude, la conception et la réalisation de vos chantiers dans le respect des normes
+            internationales de qualité et de sécurité, avec une politique HSE appliquée à tout notre personnel et à nos
+            sous-traitants.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <Image
+          src="/images/realisations/btp-villa-r1.webp"
+          alt="Villa R+1 construite par C.R.E SARL"
+          width={1280}
+          height={720}
+          className="rounded-2xl shadow-lg"
+        />
+      </section>
+
+      {/* Pôles */}
+      <section id="activites" className="bg-surface py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-bold text-brand">Nos 7 pôles de compétences</h2>
+          <p className="mt-2 text-muted">Cliquez sur un pôle pour voir le détail des prestations.</p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {poles.map((p) => (
+              <details key={p.id} className="group rounded-2xl bg-white p-6 shadow-sm open:shadow-md">
+                <summary className="cursor-pointer list-none">
+                  <span className="text-sm font-bold text-accent">{p.numero}</span>
+                  <h3 className="mt-1 text-lg font-semibold">{p.titre}</h3>
+                  <p className="mt-2 text-sm text-muted">{p.resume}</p>
+                  <span className="mt-3 inline-block text-sm font-medium text-brand group-open:hidden">Voir les prestations +</span>
+                </summary>
+                <ul className="mt-4 space-y-1 border-t border-black/5 pt-4 text-sm">
+                  {p.prestations.map((s) => (
+                    <li key={s} className="flex gap-2">
+                      <span className="text-accent">✓</span>
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Références */}
+      <section className="mx-auto max-w-6xl px-4 py-20">
+        <h2 className="text-3xl font-bold text-brand">Ils nous font confiance</h2>
+        <ul className="mt-8 flex flex-wrap gap-3">
+          {references.map((r) => (
+            <li key={r} className="rounded-full border border-black/10 px-4 py-2 text-sm font-medium">
+              {r}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-brand text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 md:flex-row md:items-center">
+          <div>
+            <h2 className="text-2xl font-bold">Un projet en vue ?</h2>
+            <p className="mt-1 text-white/80">Parlons-en : devis gratuit et réponse rapide.</p>
+          </div>
+          <Link href="/contact/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-110">
+            Nous contacter
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

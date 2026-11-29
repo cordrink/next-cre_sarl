@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documents sources (contiennent des infos sensibles : IBAN, fiscalité)
+/_sources/
