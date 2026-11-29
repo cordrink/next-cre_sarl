@@ -25,20 +25,21 @@ export const chiffres = [
 ];
 
 // TODO client : obtenir l'accord avant publication des noms (cf. note du document de structuration).
-export const references = [
-  "MTN Cameroun",
-  "Orange Cameroun",
-  "Huawei",
-  "Ericsson",
-  "IHS",
-  "Tele Infra Cameroun",
-  "P.A.D",
-  "Omnium",
-  "Prime Potomac",
-  "Grpt AA Hatlad / JFA Construction",
-  "SOPRIM",
-  "D.P.S",
-  "C-Golf",
+// logo : chemin dans public/images/references/ (ex. "/images/references/mtn.png"). Sans logo, le nom est affiché.
+export const references: { name: string; logo?: string }[] = [
+  { name: "MTN Cameroun", logo: "/images/references/MTN_Logo.svg" },
+  { name: "Orange Cameroun", logo: "/images/references/Orange_logo.svg" },
+  { name: "Huawei", logo: "/images/references/Huawei-Logo.wine.svg" },
+  { name: "Ericsson", logo: "/images/references/Ericsson-Logo.wine.svg" },
+  { name: "IHS", logo: "/images/references/IHS_Markit_logo.svg" },
+  { name: "Tele Infra Cameroun", logo: "/images/references/logo%20teleinfra.webp" },
+  { name: "P.A.D", logo: "/images/references/port-autonome-de-douala-logo-png_seeklogo-440536.png" },
+  { name: "Omnium" },
+  { name: "Prime Potomac" },
+  { name: "Grpt AA Hatlad / JFA Construction" },
+  { name: "SOPRIM" },
+  { name: "D.P.S" },
+  { name: "C-Golf" },
 ];
 
 export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;

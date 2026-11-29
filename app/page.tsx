@@ -115,12 +115,16 @@ export default function Home() {
       {/* Références */}
       <section className="mx-auto max-w-6xl px-4 py-20">
         <h2 className="text-3xl font-bold text-brand">Ils nous font confiance</h2>
-        <ul className="mt-8 flex flex-wrap gap-3">
+        <ul className="mt-8 flex flex-wrap items-center gap-6">
           {references.map((r) => (
-            <li key={r}>
-              <Badge variant="outline" className="h-auto px-4 py-2 text-sm">
-                {r}
-              </Badge>
+            <li key={r.name}>
+              {r.logo ? (
+                <Image src={r.logo} alt={r.name} title={r.name} width={180} height={75} className="h-18 w-auto object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" />
+              ) : (
+                <Badge variant="outline" className="h-auto px-4 py-2 text-sm">
+                  {r.name}
+                </Badge>
+              )}
             </li>
           ))}
         </ul>

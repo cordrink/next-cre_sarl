@@ -4,6 +4,7 @@ import "./Footer.css"
 import {Card, CardDescription, CardTitle} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
 import Image from "next/image";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 export function Footer() {
   return (
@@ -25,16 +26,21 @@ export function Footer() {
         </div>
         <div className="text-sm">
           <p className="mb-2 font-semibold text-white">Contact</p>
-          <ul className="list-disc flex flex-col gap-2">
+          <ul className="flex flex-col gap-2">
             {site.phones.map((p) => (
-                <a key={p} href={telHref(p)} className="block hover:text-white">
+                <a key={p} href={telHref(p)} className="flex items-center gap-2 hover:text-white">
+                  <Phone className="size-4 shrink-0 text-accent" aria-hidden />
                   {p}
                 </a>
             ))}
-            <a href={`mailto:${site.email}`} className="block hover:text-white">
+            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white">
+              <Mail className="size-4 shrink-0 text-accent" aria-hidden />
               {site.email}
             </a>
-            <p className="mt-2">{site.agence}</p>
+            <p className="mt-2 flex items-start gap-2">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+              {site.agence}
+            </p>
           </ul>
         </div>
         <Card className={"bg-brand-dark border border-white p-4"}>
