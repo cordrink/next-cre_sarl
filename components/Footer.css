@@ -1,0 +1,23 @@
+footer div {
+    position: relative;
+}
+
+footer div div ul{
+    letter-spacing: 1px;
+}
+
+footer div div ul::after {
+    display: block;
+    content: "";
+    background-color: grey;
+    height: 80%;
+    width: 1px;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+}
+
+footer div div:nth-child(3)::after {
+    right: 0;
+}

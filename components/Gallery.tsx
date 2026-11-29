@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Button } from "@/components/ui/button";
 import { categories, type Categorie, type Realisation } from "@/lib/realisations";
 
 export function Gallery({ items }: { items: Realisation[] }) {
@@ -22,16 +23,15 @@ export function Gallery({ items }: { items: Realisation[] }) {
     <>
       <div className="mb-8 flex flex-wrap gap-2">
         {(["Tout", ...categories] as const).map((c) => (
-          <button
+          <Button
             key={c}
-            type="button"
+            variant={filtre === c ? "default" : "secondary"}
+            aria-pressed={filtre === c}
             onClick={() => setFiltre(c)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-              filtre === c ? "bg-brand text-white" : "bg-surface text-ink hover:bg-black/5"
-            }`}
+            className="h-9 rounded-full px-4"
           >
             {c}
-          </button>
+          </Button>
         ))}
       </div>
 

@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { chiffres, references, site } from "@/lib/site";
 import { poles } from "@/lib/poles";
+import { Check, ChevronDown } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
   return (
@@ -26,7 +29,7 @@ export default function Home() {
             génie civil, topographie, études techniques, télécommunications et maintenance industrielle.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/contact/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-110">
+            <Link href="/contact/" className="rounded-full bg-white px-6 py-3 font-semibold text-brand-dark shadow-sm hover:bg-white/90">
               Demander un devis
             </Link>
             <Link href="/realisations/" className="rounded-full border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">
@@ -42,7 +45,7 @@ export default function Home() {
           {chiffres.map((c) => (
             <div key={c.label}>
               <p className="text-3xl font-bold text-brand">{c.valeur}</p>
-              <p className="text-sm text-muted">{c.label}</p>
+              <p className="text-sm text-muted-foreground">{c.label}</p>
             </div>
           ))}
         </div>
@@ -52,11 +55,11 @@ export default function Home() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
         <div>
           <h2 className="text-3xl font-bold text-brand">Qui sommes-nous ?</h2>
-          <p className="mt-4 text-muted">
+          <p className="mt-4 text-muted-foreground">
             {site.fullName} ({site.name}) est une entreprise camerounaise pluridisciplinaire basée à Maroua. Notre talent :
             faire rimer qualité du service, rendement et respect des délais.
           </p>
-          <p className="mt-4 text-muted">
+          <p className="mt-4 text-muted-foreground">
             Notre équipe assure l&apos;étude, la conception et la réalisation de vos chantiers dans le respect des normes
             internationales de qualité et de sécurité, avec une politique HSE appliquée à tout notre personnel et à nos
             sous-traitants.
@@ -75,25 +78,35 @@ export default function Home() {
       <section id="activites" className="bg-surface py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-bold text-brand">Nos 7 pôles de compétences</h2>
-          <p className="mt-2 text-muted">Cliquez sur un pôle pour voir le détail des prestations.</p>
+          <p className="mt-2 text-muted-foreground">Cliquez sur un pôle pour voir le détail des prestations.</p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {poles.map((p) => (
-              <details key={p.id} className="group rounded-2xl bg-white p-6 shadow-sm open:shadow-md">
-                <summary className="cursor-pointer list-none">
-                  <span className="text-sm font-bold text-accent">{p.numero}</span>
-                  <h3 className="mt-1 text-lg font-semibold">{p.titre}</h3>
-                  <p className="mt-2 text-sm text-muted">{p.resume}</p>
-                  <span className="mt-3 inline-block text-sm font-medium text-brand group-open:hidden">Voir les prestations +</span>
-                </summary>
-                <ul className="mt-4 space-y-1 border-t border-black/5 pt-4 text-sm">
-                  {p.prestations.map((s) => (
-                    <li key={s} className="flex gap-2">
-                      <span className="text-accent">✓</span>
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </details>
+              <Card key={p.id} className="gap-0 py-0 shadow-sm transition-shadow hover:shadow-md">
+                <details className="group">
+                  <summary className="cursor-pointer list-none py-6 [&::-webkit-details-marker]:hidden">
+                    <CardHeader className="px-6">
+                      <span className="text-sm font-bold text-accent">{p.numero}</span>
+                      <CardTitle className="text-lg font-semibold">{p.titre}</CardTitle>
+                      <CardDescription>{p.resume}</CardDescription>
+                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand">
+                        <span className="group-open:hidden">Voir les prestations</span>
+                        <span className="hidden group-open:inline">Masquer</span>
+                        <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
+                      </span>
+                    </CardHeader>
+                  </summary>
+                  <CardContent className="px-6 pb-6">
+                    <ul className="space-y-2 border-t pt-4 text-sm">
+                      {p.prestations.map((s) => (
+                        <li key={s} className="flex gap-2">
+                          <Check className="mt-0.5 size-4 shrink-0 text-accent" />
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </details>
+              </Card>
             ))}
           </div>
         </div>
@@ -104,14 +117,16 @@ export default function Home() {
         <h2 className="text-3xl font-bold text-brand">Ils nous font confiance</h2>
         <ul className="mt-8 flex flex-wrap gap-3">
           {references.map((r) => (
-            <li key={r} className="rounded-full border border-black/10 px-4 py-2 text-sm font-medium">
-              {r}
+            <li key={r}>
+              <Badge variant="outline" className="h-auto px-4 py-2 text-sm">
+                {r}
+              </Badge>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* CTA */}
+      {/* CTA
       <section className="bg-brand text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 md:flex-row md:items-center">
           <div>
@@ -122,7 +137,7 @@ export default function Home() {
             Nous contacter
           </Link>
         </div>
-      </section>
+      </section>*/}
     </>
   );
 }

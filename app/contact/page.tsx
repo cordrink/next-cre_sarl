@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { site, telHref, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,47 +22,49 @@ export default function ContactPage() {
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-5">
-        <div className="space-y-6 md:col-span-2">
-          <div>
-            <h2 className="font-semibold text-brand">Téléphone</h2>
-            {site.phones.map((p) => (
-              <a key={p} href={telHref(p)} className="block text-lg hover:text-brand">
-                {p}
+        <Card className="h-fit gap-6 py-6 md:col-span-2">
+          <CardContent className="space-y-6 px-6 text-base">
+            <InfoBloc icon={Phone} titre="Téléphone">
+              {site.phones.map((p) => (
+                <a key={p} href={telHref(p)} className="block hover:text-brand">
+                  {p}
+                </a>
+              ))}
+            </InfoBloc>
+            <InfoBloc icon={MessageCircle} titre="WhatsApp">
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block rounded-full bg-[#25D366] px-5 py-2 text-sm font-semibold text-white hover:brightness-105"
+              >
+                Discuter sur WhatsApp
               </a>
-            ))}
-          </div>
-          <div>
-            <h2 className="font-semibold text-brand">WhatsApp</h2>
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 inline-block rounded-full bg-[#25D366] px-5 py-2 font-semibold text-white hover:brightness-105"
-            >
-              Discuter sur WhatsApp
-            </a>
-          </div>
-          <div>
-            <h2 className="font-semibold text-brand">E-mail</h2>
-            <a href={`mailto:${site.email}`} className="hover:text-brand">
-              {site.email}
-            </a>
-          </div>
-          <div>
-            <h2 className="font-semibold text-brand">Adresse</h2>
-            <p>{site.agence}</p>
-            {site.boitesPostales.map((bp) => (
-              <p key={bp} className="text-muted">
-                {bp}
-              </p>
-            ))}
-          </div>
-        </div>
+            </InfoBloc>
+            <InfoBloc icon={Mail} titre="E-mail">
+              <a href={`mailto:${site.email}`} className="break-all hover:text-brand">
+                {site.email}
+              </a>
+            </InfoBloc>
+            <InfoBloc icon={MapPin} titre="Adresse">
+              <p>{site.agence}</p>
+              {site.boitesPostales.map((bp) => (
+                <p key={bp} className="text-muted-foreground">
+                  {bp}
+                </p>
+              ))}
+            </InfoBloc>
+          </CardContent>
+        </Card>
 
-        <div className="rounded-2xl bg-surface p-6 md:col-span-3 md:p-8">
-          <h2 className="mb-6 text-2xl font-bold text-brand">Demande de devis</h2>
-          <ContactForm />
-        </div>
+        <Card className="gap-6 py-6 shadow-sm md:col-span-3 md:py-8">
+          <CardHeader className="px-6 md:px-8">
+            <CardTitle className="text-2xl font-bold text-brand">Demande de devis</CardTitle>
+          </CardHeader>
+          <CardContent className="px-6 md:px-8">
+            <ContactForm />
+          </CardContent>
+        </Card>
       </section>
 
       <iframe
@@ -71,5 +75,19 @@ export default function ContactPage() {
         referrerPolicy="no-referrer-when-downgrade"
       />
     </>
+  );
+}
+
+function InfoBloc({ icon: Icon, titre, children }: { icon: typeof Phone; titre: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-4">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-brand">
+        <Icon className="size-5" />
+      </span>
+      <div>
+        <h2 className="font-semibold text-brand">{titre}</h2>
+        {children}
+      </div>
+    </div>
   );
 }

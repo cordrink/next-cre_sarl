@@ -23,7 +23,7 @@ export function Header() {
           <Image src="/images/logo-cre.png" alt="Logo C.R.E" width={56} height={40} priority />
           <span className="leading-tight">
             <span className="block font-bold text-brand">C.R.E SARL</span>
-            <span className="hidden text-xs text-muted sm:block">Cameroon Reconciliation Enterprise</span>
+            <span className="hidden text-xs text-muted-foreground sm:block">Cameroon Reconciliation Enterprise</span>
           </span>
         </Link>
 
