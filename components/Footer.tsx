@@ -46,7 +46,9 @@ export function Footer() {
         <Card className={"bg-brand-dark border border-white p-4"}>
           <CardTitle className="mb-2 font-semibold text-white">Un projet en vue ?</CardTitle>
           <CardDescription className="text-white">Parlons-en : devis gratuit et réponse rapide.</CardDescription>
-          <Button>Nous contacter</Button>
+          <Link href="/contact/" className="block">
+            <Button className="w-full">Nous contacter</Button>
+          </Link>
         </Card>
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs">

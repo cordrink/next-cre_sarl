@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { categories, type Categorie, type Realisation } from "@/lib/realisations";
 
 export function Gallery({ items }: { items: Realisation[] }) {
@@ -46,21 +47,21 @@ export function Gallery({ items }: { items: Realisation[] }) {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.35, delay: reduce ? 0 : Math.min(i, 8) * 0.04 }}
             >
-              <button
-                type="button"
-                onClick={() => setSelected(item)}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.titre}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 text-left text-sm font-medium text-white opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
-                  {item.titre}
-                </span>
+              <button type="button" onClick={() => setSelected(item)} className="group block w-full text-left">
+              <Card className="relative min-h-[300px] rounded-none overflow-hidden cursor-pointer">
+                <CardContent className="absolute h-full w-full p-0 top-0 left-0">
+                  <Image
+                    src={item.src}
+                    alt={item.titre}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                </CardContent>
+                <CardFooter className="flex absolute bottom-0 gap-2 text-white w-full rounded-none bg-black/50 px-2 py-2">
+                  <p>{item.titre}</p>
+                </CardFooter>
+              </Card>
               </button>
             </motion.li>
           ))}

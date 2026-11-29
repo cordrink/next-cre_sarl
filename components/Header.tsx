@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import {Button} from "@/components/ui/button";
 
 const links = [
   { href: "/", label: "L'entreprise" },
@@ -55,9 +56,10 @@ export function Header() {
           <Link
             href="/contact/"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-full bg-brand px-5 py-2 text-center font-semibold text-white hover:bg-brand-dark md:mt-0"
+            className="block font-semibold text-white md:mt-0"
           >
-            Demander un devis
+            <Button className="w-full">Demander un devis</Button>
+
           </Link>
         </nav>
       </div>
