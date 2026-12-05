@@ -1,3 +1,4 @@
+import { asset } from "@/lib/site";
 // Galerie — images dans public/images/realisations (WebP, max 1600 px).
 // Pour ajouter une réalisation : déposer le .webp puis ajouter une ligne ici.
 // TODO client : valider chaque photo et compléter lieu / année si possible.
@@ -21,7 +22,7 @@ export type Realisation = {
 };
 
 const r = (file: string, titre: string, categorie: Categorie, width: number, height: number): Realisation => ({
-  src: `/images/realisations/${file}.webp`,
+  src: asset(`/images/realisations/${file}.webp`),
   titre,
   categorie,
   width,
@@ -59,4 +60,12 @@ export const realisations: Realisation[] = [
   r("terrain-outillage", "Outillage et trousse de sécurité", "Télécom & terrain", 720, 1280),
   r("terrain-logistique-maroua", "Acheminement de matériel — Maroua", "Télécom & terrain", 960, 544),
   r("terrain-logistique-2", "Logistique chantier", "Télécom & terrain", 960, 544),
+  r("../nouveau/p01", "Intervention sur structure en hauteur", "Industrie & échafaudage", 1600, 2133),
+  r("../nouveau/p02", "Maintenance de groupe électrogène", "Industrie & échafaudage", 1600, 1200),
+  r("../nouveau/p03", "Pose de portail métallique", "Structures métalliques", 1600, 1200),
+  r("../nouveau/p09", "Portes métalliques à persiennes", "Structures métalliques", 1600, 1600),
+  r("../nouveau/p10", "Protection métallique de fenêtre", "Structures métalliques", 1600, 1600),
+  r("../nouveau/p06", "Marquage routier", "BTP & génie civil", 1600, 1600),
+  r("../nouveau/p08", "Réhabilitation d'un local technique", "BTP & génie civil", 1600, 1600),
+  r("../nouveau/p07", "Technicien C.R.E en intervention", "Télécom & terrain", 1600, 1600),
 ];

@@ -1,10 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { chiffres, references, site } from "@/lib/site";
+import { asset, chiffres, references, site, telHref } from "@/lib/site";
 import { poles } from "@/lib/poles";
-import { Check, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Compass, DraftingCompass, Factory, HardHat, Package, Phone, RadioTower, type LucideIcon } from "lucide-react";
+import { realisations } from "@/lib/realisations";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+const icones: Record<string, LucideIcon> = {
+  btp: HardHat,
+  topographie: Compass,
+  bet: DraftingCompass,
+  telecom: RadioTower,
+  industrie: Factory,
+  commerce: Package,
+  services: ClipboardCheck,
+};
 
 export default function Home() {
   return (
@@ -12,14 +22,14 @@ export default function Home() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-dark text-white">
         <Image
-          src="/images/realisations/btp-dalot.webp"
+          src={asset("/images/realisations/btp-dalot.webp")}
           alt=""
           fill
           priority
           sizes="100vw"
           className="-z-10 object-cover opacity-35"
         />
-        <div className="mx-auto max-w-6xl px-4 py-24 md:py-32">
+        <div className="mx-auto max-w-6xl px-4 pb-32 pt-24 md:pb-40 md:pt-32">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">{site.tagline}</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
             Construire, étudier et équiper vos projets au Cameroun
@@ -39,13 +49,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Chiffres clés */}
-      <section className="border-b border-black/5 bg-surface">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 md:grid-cols-4">
-          {chiffres.map((c) => (
-            <div key={c.label}>
-              <p className="text-3xl font-bold text-brand">{c.valeur}</p>
-              <p className="text-sm text-muted-foreground">{c.label}</p>
+      {/* Chiffres clés, superposés au hero */}
+      <section className="relative z-10 mx-auto -mt-14 max-w-6xl px-4">
+        <div className="grid grid-cols-2 shadow-lg md:grid-cols-4">
+          {chiffres.map((c, i) => (
+            <div key={c.label} className={`p-6 text-center ${i === 2 ? "bg-brand-dark text-white" : "bg-white"}`}>
+              <p className={`text-3xl font-bold ${i === 2 ? "text-accent" : "text-brand"}`}>{c.valeur}</p>
+              <p className={`mt-1 text-sm ${i === 2 ? "text-white/80" : "text-muted-foreground"}`}>{c.label}</p>
             </div>
           ))}
         </div>
@@ -54,7 +64,7 @@ export default function Home() {
       {/* Présentation */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
         <div>
-          <h2 className="text-3xl font-bold text-brand">Qui sommes-nous ?</h2>
+          <h2 className="text-3xl font-bold text-ink">Qui sommes-nous ?</h2>
           <p className="mt-4 text-muted-foreground">
             {site.fullName} ({site.name}) est une entreprise camerounaise pluridisciplinaire basée à Maroua. Notre talent :
             faire rimer qualité du service, rendement et respect des délais.
@@ -65,51 +75,83 @@ export default function Home() {
             sous-traitants.
           </p>
         </div>
-        <Image
-          src="/images/realisations/btp-villa-r1.webp"
-          alt="Villa R+1 construite par C.R.E SARL"
-          width={1280}
-          height={720}
-          className="rounded-2xl shadow-lg"
-        />
+        <div className="grid grid-cols-2 gap-4">
+          <Image src={asset("/images/realisations/btp-villa-r1.webp")} alt="Villa R+1 construite par C.R.E SARL" width={1280} height={720} className="h-full w-full object-cover" />
+          <Image src={asset("/images/nouveau/p03.webp")} alt="Équipe C.R.E SARL sur chantier" width={1600} height={1200} className="h-full w-full object-cover" />
+        </div>
       </section>
 
       {/* Pôles */}
       <section id="activites" className="bg-surface py-20">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-brand">Nos 7 pôles de compétences</h2>
+          <h2 className="text-3xl font-bold text-ink">Nos 7 pôles de compétences</h2>
           <p className="mt-2 text-muted-foreground">Cliquez sur un pôle pour voir le détail des prestations.</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {poles.map((p) => (
-              <Card key={p.id} className="gap-0 py-0 shadow-sm transition-shadow hover:shadow-md">
-                <details className="group">
-                  <summary className="cursor-pointer list-none py-6 [&::-webkit-details-marker]:hidden">
-                    <CardHeader className="px-6">
-                      <span className="text-sm font-bold text-accent">{p.numero}</span>
-                      <CardTitle className="text-lg font-semibold">{p.titre}</CardTitle>
-                      <CardDescription>{p.resume}</CardDescription>
-                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand">
-                        <span className="group-open:hidden">Voir les prestations</span>
-                        <span className="hidden group-open:inline">Masquer</span>
-                        <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
-                      </span>
-                    </CardHeader>
+          <div className="mt-10 grid border sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-b [&>*]:border-r">
+            {poles.map((p, i) => {
+              const Icon = icones[p.id];
+              return (
+                <details key={p.id} className={`group p-6 ${i % 2 ? "bg-white" : "bg-surface"}`}>
+                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <Icon className="size-12 text-muted-foreground" strokeWidth={1.25} />
+                    <span className="mt-1 block text-sm font-bold text-accent">{p.numero}</span>
+                    <h3 className="mt-1 text-lg font-bold text-ink">{p.titre}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{p.resume}</p>
+                    <span className="mt-4 inline-flex items-center gap-1 border-b border-ink text-sm font-semibold text-ink">
+                      <span className="group-open:hidden">Voir les prestations</span>
+                      <span className="hidden group-open:inline">Masquer</span>
+                      <ArrowUpRight className="size-3.5" />
+                    </span>
                   </summary>
-                  <CardContent className="px-6 pb-6">
-                    <ul className="space-y-2 border-t pt-4 text-sm">
-                      {p.prestations.map((s) => (
-                        <li key={s} className="flex gap-2">
-                          <Check className="mt-0.5 size-4 shrink-0 text-accent" />
-                          {s}
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
+                  <ul className="mt-4 space-y-2 border-t pt-4 text-sm">
+                    {p.prestations.map((s) => (
+                      <li key={s} className="flex gap-2">
+                        <Check className="mt-0.5 size-4 shrink-0 text-accent" />
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
                 </details>
-              </Card>
-            ))}
+              );
+            })}
+            <div className="relative flex min-h-60 flex-col justify-end bg-brand-dark p-6 text-white">
+              <h3 className="text-2xl font-bold">Un projet à concrétiser ?</h3>
+              <a href={telHref(site.phones[0])} className="mt-4 flex items-center gap-3 font-semibold">
+                <span className="flex size-10 items-center justify-center rounded-full bg-accent text-brand-dark">
+                  <Phone className="size-4" />
+                </span>
+                <span>
+                  <span className="block text-sm font-normal text-white/70">Appelez-nous</span>
+                  {site.phones[0]}
+                </span>
+              </a>
+            </div>
           </div>
         </div>
+      </section>
+
+      {/* Aperçu des réalisations */}
+      <section className="mx-auto max-w-6xl px-4 py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-3xl font-bold text-ink">Nos chantiers récents</h2>
+          <Link href="/realisations/" className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-brand-dark hover:brightness-105">
+            Toutes les réalisations
+          </Link>
+        </div>
+        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {realisations.slice(0, 4).map((r) => (
+            <li key={r.src}>
+              <Link href="/realisations/" className="group block bg-surface">
+                <span className="relative block aspect-[3/4] overflow-hidden">
+                  <Image src={r.src} alt={r.titre} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                </span>
+                <span className="flex items-center justify-between gap-2 bg-white px-4 py-4 text-sm font-semibold text-ink">
+                  {r.titre}
+                  <ArrowRight className="size-4 shrink-0 text-brand" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Références */}

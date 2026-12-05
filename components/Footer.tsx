@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, telHref } from "@/lib/site";
+import { asset, site, telHref } from "@/lib/site";
 import "./Footer.css"
 import {Card, CardDescription, CardTitle} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="bg-brand-dark text-white/80">
       <div className="mx-auto grid max-w-6xl gap-15 px-4 py-12 md:grid-cols-4">
         <div>
-          <Image src="/images/logo-cre.png" alt="Logo C.R.E" width={120} height={80} priority />
+          <Image src={asset("/images/logo-cre.png")} alt="Logo C.R.E" width={120} height={80} priority />
           <p className="text-lg font-bold text-white">{site.name}</p>
           <p className="mt-1 text-sm">{site.fullName}</p>
           <p className="mt-3 text-sm text-accent">{site.tagline}</p>

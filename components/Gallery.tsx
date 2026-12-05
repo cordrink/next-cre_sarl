@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { categories, type Categorie, type Realisation } from "@/lib/realisations";
 
 export function Gallery({ items }: { items: Realisation[] }) {
@@ -48,18 +49,19 @@ export function Gallery({ items }: { items: Realisation[] }) {
               transition={{ duration: 0.35, delay: reduce ? 0 : Math.min(i, 8) * 0.04 }}
             >
               <button type="button" onClick={() => setSelected(item)} className="group block w-full text-left">
-              <Card className="relative min-h-[300px] rounded-none overflow-hidden cursor-pointer">
-                <CardContent className="absolute h-full w-full p-0 top-0 left-0">
+              <Card className="gap-0 overflow-hidden rounded-none border-0 bg-surface py-0 shadow-none">
+                <CardContent className="relative aspect-[3/4] overflow-hidden p-0">
                   <Image
                     src={item.src}
                     alt={item.titre}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </CardContent>
-                <CardFooter className="flex absolute bottom-0 gap-2 text-white w-full rounded-none bg-black/50 px-2 py-2">
-                  <p>{item.titre}</p>
+                <CardFooter className="justify-between gap-2 rounded-none border-t-2 border-transparent bg-white px-4 py-4 transition-colors group-hover:border-accent">
+                  <p className="text-sm font-semibold text-ink">{item.titre}</p>
+                  <ArrowRight className="size-4 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
                 </CardFooter>
               </Card>
               </button>

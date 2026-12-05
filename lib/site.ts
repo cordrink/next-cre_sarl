@@ -1,3 +1,5 @@
+export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 // Coordonnées et infos générales — source : catalogue d'offres C.R.E SARL 2026.
 // TODO client : confirmer le numéro WhatsApp et l'adresse exacte de l'agence de Maroua.
 
@@ -27,13 +29,13 @@ export const chiffres = [
 // TODO client : obtenir l'accord avant publication des noms (cf. note du document de structuration).
 // logo : chemin dans public/images/references/ (ex. "/images/references/mtn.png"). Sans logo, le nom est affiché.
 export const references: { name: string; logo?: string }[] = [
-  { name: "MTN Cameroun", logo: "/images/references/MTN_Logo.svg" },
-  { name: "Orange Cameroun", logo: "/images/references/Orange_logo.svg" },
-  { name: "Huawei", logo: "/images/references/Huawei-Logo.wine.svg" },
-  { name: "Ericsson", logo: "/images/references/Ericsson-Logo.wine.svg" },
-  { name: "IHS", logo: "/images/references/IHS_Markit_logo.svg" },
-  { name: "Tele Infra Cameroun", logo: "/images/references/logo%20teleinfra.webp" },
-  { name: "P.A.D", logo: "/images/references/port-autonome-de-douala-logo-png_seeklogo-440536.png" },
+  { name: "MTN Cameroun", logo: asset("/images/references/MTN_Logo.svg") },
+  { name: "Orange Cameroun", logo: asset("/images/references/Orange_logo.svg") },
+  { name: "Huawei", logo: asset("/images/references/Huawei-Logo.wine.svg") },
+  { name: "Ericsson", logo: asset("/images/references/Ericsson-Logo.wine.svg") },
+  { name: "IHS", logo: asset("/images/references/IHS_Markit_logo.svg") },
+  { name: "Tele Infra Cameroun", logo: asset("/images/references/logo%20teleinfra.webp") },
+  { name: "P.A.D", logo: asset("/images/references/port-autonome-de-douala-logo-png_seeklogo-440536.png") },
   { name: "Omnium" },
   { name: "Prime Potomac" },
   { name: "Grpt AA Hatlad / JFA Construction" },
