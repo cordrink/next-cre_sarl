@@ -2,9 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { asset, chiffres, references, site, telHref } from "@/lib/site";
 import { poles } from "@/lib/poles";
-import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Compass, DraftingCompass, Factory, HardHat, Package, Phone, RadioTower, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Compass, DraftingCompass, Factory, HardHat, Mountain, Package, Phone, RadioTower, Truck, type LucideIcon } from "lucide-react";
+import { HeroSlider } from "@/components/HeroSlider";
 import { realisations } from "@/lib/realisations";
 import { Badge } from "@/components/ui/badge";
+
+const slides = [
+  asset("/images/realisations/btp-dalot.webp"),
+  asset("/images/news/c04.webp"),
+  asset("/images/news/e06.webp"),
+  asset("/images/news/e02.webp"),
+  asset("/images/news/c06.webp"),
+];
 
 const icones: Record<string, LucideIcon> = {
   btp: HardHat,
@@ -14,6 +23,8 @@ const icones: Record<string, LucideIcon> = {
   industrie: Factory,
   commerce: Package,
   services: ClipboardCheck,
+  engins: Truck,
+  zones: Mountain,
 };
 
 export default function Home() {
@@ -21,14 +32,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-dark text-white">
-        <Image
-          src={asset("/images/realisations/btp-dalot.webp")}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover opacity-35"
-        />
+        <HeroSlider images={slides} />
         <div className="mx-auto max-w-6xl px-4 pb-32 pt-24 md:pb-40 md:pt-32">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">{site.tagline}</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
@@ -84,7 +88,7 @@ export default function Home() {
       {/* Pôles */}
       <section id="activites" className="bg-surface py-20">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-3xl font-bold text-ink">Nos 7 pôles de compétences</h2>
+          <h2 className="text-3xl font-bold text-ink">Nos 9 pôles de compétences</h2>
           <p className="mt-2 text-muted-foreground">Cliquez sur un pôle pour voir le détail des prestations.</p>
           <div className="mt-10 grid border sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-b [&>*]:border-r">
             {poles.map((p, i) => {
@@ -113,7 +117,7 @@ export default function Home() {
                 </details>
               );
             })}
-            <div className="relative flex min-h-60 flex-col justify-end bg-brand-dark p-6 text-white">
+            <div className="relative flex min-h-60 flex-col justify-end bg-brand-dark sm:col-span-2 lg:col-span-3 p-6 text-white">
               <h3 className="text-2xl font-bold">Un projet à concrétiser ?</h3>
               <a href={telHref(site.phones[0])} className="mt-4 flex items-center gap-3 font-semibold">
                 <span className="flex size-10 items-center justify-center rounded-full bg-accent text-brand-dark">
@@ -152,6 +156,20 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Chantier en cours */}
+      <section className="relative isolate overflow-hidden bg-brand-dark text-white">
+        <Image src={asset("/images/news/c04.webp")} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-16">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-accent">Chantier en cours</p>
+            <h2 className="mt-2 text-3xl font-bold">Suivez l&apos;avancement de notre chantier</h2>
+          </div>
+          <Link href="/chantier-en-cours/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-105">
+            Voir le chantier
+          </Link>
+        </div>
       </section>
 
       {/* Références */}

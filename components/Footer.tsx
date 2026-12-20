@@ -21,6 +21,7 @@ export function Footer() {
           <ul className="list-disc flex flex-col gap-2">
             <Link href="/" className="block hover:text-white">L&apos;entreprise</Link>
             <Link href="/realisations/" className="block hover:text-white">Réalisations</Link>
+            <Link href="/chantier-en-cours/" className="block hover:text-white">Chantier en cours</Link>
             <Link href="/contact/" className="block hover:text-white">Contact</Link>
           </ul>
         </div>

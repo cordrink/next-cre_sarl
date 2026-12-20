@@ -64,6 +64,7 @@ export const poles: Pole[] = [
     titre: "Télécommunications",
     resume: "Infrastructures, réseaux et équipements télécoms : déploiement et maintenance.",
     prestations: [
+      "Audit de sites télécoms (état des lieux, conformité, relevés techniques)",
       "Études et conception d'infrastructures télécoms",
       "Construction et installation de pylônes",
       "Déploiement de fibre optique",
@@ -115,6 +116,33 @@ export const poles: Pole[] = [
       "Suivi et coordination de projets",
       "Formation et renforcement des capacités",
       "Restauration collective et service traiteur",
+    ],
+  },
+  {
+    id: "engins",
+    numero: "08",
+    titre: "Location d'engins lourds",
+    resume: "Engins de terrassement et de transport avec opérateurs, pour vos chantiers.",
+    prestations: [
+      "Bulldozers et engins de terrassement",
+      "Compacteurs (rouleaux vibrants)",
+      "Pelles hydrauliques",
+      "Camions bennes et porte-engins",
+      "Camions grue",
+      "Location avec opérateur, à la journée ou au projet",
+    ],
+  },
+  {
+    id: "zones",
+    numero: "09",
+    titre: "Travaux en zones à accès difficile",
+    resume: "Interventions en terrain isolé ou sécurisé, avec logistique et protection adaptées.",
+    prestations: [
+      "Acheminement de matériel et d'équipes en site isolé",
+      "Interventions sous escorte en zone sécurisée",
+      "Installation de chantier autonome",
+      "Travaux sur terrain accidenté ou escarpé",
+      "Application stricte des règles HSE",
     ],
   },
 ];

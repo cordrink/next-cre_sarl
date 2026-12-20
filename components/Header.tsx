@@ -11,6 +11,7 @@ import {Button} from "@/components/ui/button";
 const links = [
   { href: "/", label: "L'entreprise" },
   { href: "/realisations/", label: "Réalisations" },
+  { href: "/chantier-en-cours/", label: "Chantier en cours" },
   { href: "/contact/", label: "Contact" },
 ];
 
@@ -43,7 +44,7 @@ export function Header() {
         </button>
 
         <nav
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-black/5 bg-white p-4 md:static md:flex md:flex-row md:items-center md:gap-1 md:rounded-full md:border-0 md:bg-brand-dark md:p-1.5`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-black/5 bg-white p-4 md:static md:flex md:flex-row md:items-center md:gap-1 md:rounded-full md:border-0 md:bg-green-800 md:p-1.5`}
         >
           {links.map((l) => (
             <Link

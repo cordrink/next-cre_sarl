@@ -21,7 +21,7 @@ export const site = {
 
 export const chiffres = [
   { valeur: "11 ans", label: "d'expérience depuis 2015" },
-  { valeur: "7", label: "pôles de compétences" },
+  { valeur: "9", label: "pôles de compétences" },
   { valeur: "1", label: "agence centrale équipée à Maroua" },
   { valeur: "+10", label: "donneurs d'ordre de référence" },
 ];

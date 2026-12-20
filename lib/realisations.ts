@@ -9,6 +9,8 @@ export const categories = [
   "Structures métalliques",
   "Industrie & échafaudage",
   "Télécom & terrain",
+  "Engins lourds",
+  "Zones à accès difficile",
 ] as const;
 
 export type Categorie = (typeof categories)[number];
@@ -68,4 +70,15 @@ export const realisations: Realisation[] = [
   r("../nouveau/p06", "Marquage routier", "BTP & génie civil", 1600, 1600),
   r("../nouveau/p08", "Réhabilitation d'un local technique", "BTP & génie civil", 1600, 1600),
   r("../nouveau/p07", "Technicien C.R.E en intervention", "Télécom & terrain", 1600, 1600),
+  r("../news/e01", "Compacteur Shantui", "Engins lourds", 468, 1040),
+  r("../news/e04", "Pelle hydraulique en terrain escarpé", "Engins lourds", 720, 1280),
+  r("../news/e05", "Bulldozer Shantui", "Engins lourds", 720, 540),
+  r("../news/e06", "Bulldozer sur chenilles", "Engins lourds", 1280, 963),
+  r("../news/e09", "Bulldozer SC 16", "Engins lourds", 963, 1280),
+  r("../news/e02", "Tracteur porte-engins", "Engins lourds", 1040, 468),
+  r("../news/e03", "Camion grue", "Engins lourds", 1040, 468),
+  r("../news/e08", "Camion benne", "Engins lourds", 720, 882),
+  r("../news/g04", "Équipe escortée en zone sécurisée", "Zones à accès difficile", 720, 1280),
+  r("../news/g05", "Intervention sous escorte", "Zones à accès difficile", 720, 1280),
+  r("../news/g06", "Matériel de mesure et de fibre optique", "Télécom & terrain", 607, 1080),
 ];
