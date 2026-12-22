@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { asset, chiffres, references, site, telHref } from "@/lib/site";
 import { poles } from "@/lib/poles";
-import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Compass, DraftingCompass, Factory, HardHat, Mountain, Package, Phone, RadioTower, Truck, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ClipboardCheck, Compass, DraftingCompass, Factory, HardHat, Mountain, Package, Phone, RadioTower, Truck, type LucideIcon } from "lucide-react";
 import { HeroSlider } from "@/components/HeroSlider";
 import { realisations } from "@/lib/realisations";
 import { Badge } from "@/components/ui/badge";
@@ -89,32 +89,21 @@ export default function Home() {
       <section id="activites" className="bg-surface py-20">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-3xl font-bold text-ink">Nos 9 pôles de compétences</h2>
-          <p className="mt-2 text-muted-foreground">Cliquez sur un pôle pour voir le détail des prestations.</p>
+          <p className="mt-2 text-muted-foreground">Chaque pôle a sa page avec le détail des prestations.</p>
           <div className="mt-10 grid border sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-b [&>*]:border-r">
             {poles.map((p, i) => {
               const Icon = icones[p.id];
               return (
-                <details key={p.id} className={`group p-6 ${i % 2 ? "bg-white" : "bg-surface"}`}>
-                  <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                    <Icon className="size-12 text-muted-foreground" strokeWidth={1.25} />
-                    <span className="mt-1 block text-sm font-bold text-accent">{p.numero}</span>
-                    <h3 className="mt-1 text-lg font-bold text-ink">{p.titre}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">{p.resume}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 border-b border-ink text-sm font-semibold text-ink">
-                      <span className="group-open:hidden">Voir les prestations</span>
-                      <span className="hidden group-open:inline">Masquer</span>
-                      <ArrowUpRight className="size-3.5" />
-                    </span>
-                  </summary>
-                  <ul className="mt-4 space-y-2 border-t pt-4 text-sm">
-                    {p.prestations.map((s) => (
-                      <li key={s} className="flex gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0 text-accent" />
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                <Link key={p.id} href={`/services/${p.id}/`} className={`group block p-6 ${i % 2 ? "bg-white" : "bg-surface"}`}>
+                  <Icon className="size-12 text-muted-foreground" strokeWidth={1.25} />
+                  <span className="mt-1 block text-sm font-bold text-accent">{p.numero}</span>
+                  <h3 className="mt-1 text-lg font-bold text-ink">{p.titre}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{p.resume}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 border-b border-ink text-sm font-semibold text-ink">
+                    Voir les prestations
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
               );
             })}
             <div className="relative flex min-h-60 flex-col justify-end bg-brand-dark sm:col-span-2 lg:col-span-3 p-6 text-white">

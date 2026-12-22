@@ -4,6 +4,8 @@ export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? "
 // TODO client : confirmer le numéro WhatsApp et l'adresse exacte de l'agence de Maroua.
 
 export const site = {
+  // TODO client : confirmer le nom de domaine définitif (sert aux URL canoniques, au sitemap et à Open Graph).
+  url: "https://cre.com",
   name: "C.R.E SARL",
   fullName: "Cameroon Reconciliation Enterprise",
   tagline: "Ingénierie • Construction • Technologies • Services",
@@ -12,6 +14,7 @@ export const site = {
   phones: ["+237 699 37 10 11", "+237 677 60 36 67"],
   whatsapp: "237699371011",
   email: "csercom@yahoo.fr",
+  facebook: "https://www.facebook.com/profile.php?id=61597575865880",
   agence: "Agence centrale — Domayo, Maroua",
   boitesPostales: ["B.P. 213 Kousséri", "B.P. 7070 Douala"],
   rccm: "RC/KSR/2015/B/043",

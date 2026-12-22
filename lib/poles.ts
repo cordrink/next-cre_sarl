@@ -146,3 +146,16 @@ export const poles: Pole[] = [
     ],
   },
 ];
+
+// Photo d'illustration de chaque pôle (page /services/[slug]/).
+export const poleImages: Record<string, string> = {
+  btp: "/images/realisations/btp-villa-r1.webp",
+  topographie: "/images/realisations/etudes-leve-gnss.webp",
+  bet: "/images/realisations/etudes-plan-architectural.webp",
+  telecom: "/images/realisations/telecom-equipe-site-1.webp",
+  industrie: "/images/realisations/indus-echafaudage-cheminee.webp",
+  commerce: "/images/realisations/terrain-logistique-maroua.webp",
+  services: "/images/realisations/terrain-equipe-epi.webp",
+  engins: "/images/news/e06.webp",
+  zones: "/images/news/e04.webp",
+};

@@ -25,7 +25,7 @@ export function Footer() {
             <Link href="/contact/" className="block hover:text-white">Contact</Link>
           </ul>
         </div>
-        <div className="text-sm">
+        <div className="text-sm md:pr-8">
           <p className="mb-2 font-semibold text-white">Contact</p>
           <ul className="flex flex-col gap-2">
             {site.phones.map((p) => (
@@ -37,6 +37,12 @@ export function Footer() {
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white">
               <Mail className="size-4 shrink-0 text-accent" aria-hidden />
               {site.email}
+            </a>
+            <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
+              <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-accent" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z" />
+              </svg>
+              Facebook
             </a>
             <p className="mt-2 flex items-start gap-2">
               <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />

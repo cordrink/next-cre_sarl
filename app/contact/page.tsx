@@ -31,9 +31,10 @@ export default function ContactPage() {
               <a key={p} href={telHref(p)} className={pill}>{p}</a>
             ))}
           </Canal>
-          <Canal icon={MailOpen} titre="Écrivez-nous" texte="Réponse rapide par e-mail ou sur WhatsApp.">
+          <Canal icon={MailOpen} titre="Écrivez-nous" texte="Réponse rapide par e-mail, WhatsApp ou Facebook.">
             <a href={`mailto:${site.email}`} className={pill}>{site.email}</a>
             <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className={pill}>WhatsApp</a>
+            <a href={site.facebook} target="_blank" rel="noopener noreferrer" className={pill}>Facebook</a>
           </Canal>
         </div>
       </section>
