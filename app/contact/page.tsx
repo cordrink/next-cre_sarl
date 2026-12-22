@@ -65,7 +65,7 @@ export default function ContactPage() {
   );
 }
 
-const pill = "mt-2 inline-block rounded-full bg-accent px-5 py-2 text-sm font-semibold text-brand-dark hover:brightness-105";
+const pill = "mt-2 inline-block rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark";
 
 function Canal({ icon: Icon, titre, texte, children }: { icon: typeof Phone; titre: string; texte: string; children: React.ReactNode }) {
   return (

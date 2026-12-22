@@ -139,7 +139,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 py-20">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-3xl font-bold text-ink">Nos chantiers récents</h2>
-          <Link href="/realisations/" className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-brand-dark hover:brightness-105">
+          <Link href="/realisations/" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-brand-dark">
             Toutes les réalisations
           </Link>
         </Reveal>

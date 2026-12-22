@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { poleImages, poles } from "@/lib/poles";
@@ -32,6 +32,9 @@ export default async function ServicePage({ params }: Props) {
     <>
       <PageHero src={asset(poleImages[p.id])} badge={`Pôle ${p.numero}`} titre={p.titre} texte={p.resume} />
       <section className="mx-auto max-w-6xl px-4 py-16">
+        <Link href="/#activites" className="mb-8 inline-flex items-center gap-2 border-b-2 border-ink text-sm font-semibold text-ink hover:text-brand">
+          <ArrowLeft className="size-4" /> Retour aux pôles de compétences
+        </Link>
         <Reveal>
         <h2 className="text-3xl font-bold text-ink">Nos prestations</h2>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -43,8 +46,9 @@ export default async function ServicePage({ params }: Props) {
           ))}
         </ul>
         <div className="mt-10">
-          <Link href="/contact/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-105">
+          <Link href="/contact/" className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-brand-dark">
             Demander un devis
+            <ArrowRight className="size-4" />
           </Link>
         </div>
         </Reveal>

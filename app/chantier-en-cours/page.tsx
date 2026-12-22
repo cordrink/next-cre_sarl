@@ -46,7 +46,7 @@ export default function ChantierPage() {
         </ul>
         </Reveal>
         <div className="mt-12 text-center">
-          <Link href="/contact/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-105">
+          <Link href="/contact/" className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-brand-dark">
             Un projet similaire ? Demandez un devis
           </Link>
         </div>
