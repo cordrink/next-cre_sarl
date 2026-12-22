@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { asset } from "@/lib/site";
 
@@ -32,6 +33,7 @@ export default function ChantierPage() {
         texte="Construction de bâtiments : fondations, maçonnerie, charpente et couverture, étape par étape."
       />
       <section className="mx-auto max-w-6xl px-4 py-16">
+        <Reveal>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {photos.map((p) => (
             <li key={p.f} className="bg-surface">
@@ -42,6 +44,7 @@ export default function ChantierPage() {
             </li>
           ))}
         </ul>
+        </Reveal>
         <div className="mt-12 text-center">
           <Link href="/contact/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-105">
             Un projet similaire ? Demandez un devis

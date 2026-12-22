@@ -3,6 +3,8 @@ import Link from "next/link";
 import { asset, chiffres, references, site, telHref } from "@/lib/site";
 import { poles } from "@/lib/poles";
 import { ArrowRight, ArrowUpRight, ClipboardCheck, Compass, DraftingCompass, Factory, HardHat, Mountain, Package, Phone, RadioTower, Truck, type LucideIcon } from "lucide-react";
+import { CountUp } from "@/components/CountUp";
+import { Reveal } from "@/components/Reveal";
 import { HeroSlider } from "@/components/HeroSlider";
 import { realisations } from "@/lib/realisations";
 import { Badge } from "@/components/ui/badge";
@@ -34,14 +36,19 @@ export default function Home() {
       <section className="relative isolate overflow-hidden bg-brand-dark text-white">
         <HeroSlider images={slides} />
         <div className="mx-auto max-w-6xl px-4 pb-32 pt-24 md:pb-40 md:pt-32">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent">{site.tagline}</p>
+          <Reveal><p className="text-sm font-semibold uppercase tracking-widest text-accent">{site.tagline}</p></Reveal>
+          <Reveal delay={0.15}>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
             Construire, étudier et équiper vos projets au Cameroun
           </h1>
+          </Reveal>
+          <Reveal delay={0.3}>
           <p className="mt-6 max-w-2xl text-lg text-white/85">
             Depuis 2015, {site.name} met ses ingénieurs et techniciens au service des entreprises et institutions :
             génie civil, topographie, études techniques, télécommunications et maintenance industrielle.
           </p>
+          </Reveal>
+          <Reveal delay={0.45}>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact/" className="rounded-full bg-white px-6 py-3 font-semibold text-brand-dark shadow-sm hover:bg-white/90">
               Demander un devis
@@ -50,24 +57,25 @@ export default function Home() {
               Voir nos réalisations
             </Link>
           </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Chiffres clés, superposés au hero */}
       <section className="relative z-10 mx-auto -mt-14 max-w-6xl px-4">
-        <div className="grid grid-cols-2 shadow-lg md:grid-cols-4">
+        <Reveal className="grid grid-cols-2 shadow-lg md:grid-cols-4">
           {chiffres.map((c, i) => (
             <div key={c.label} className={`p-6 text-center ${i === 2 ? "bg-brand-dark text-white" : "bg-white"}`}>
-              <p className={`text-3xl font-bold ${i === 2 ? "text-accent" : "text-brand"}`}>{c.valeur}</p>
+              <p className={`text-3xl font-bold ${i === 2 ? "text-accent" : "text-brand"}`}><CountUp valeur={c.valeur} /></p>
               <p className={`mt-1 text-sm ${i === 2 ? "text-white/80" : "text-muted-foreground"}`}>{c.label}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       {/* Présentation */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
-        <div>
+        <Reveal>
           <h2 className="text-3xl font-bold text-ink">Qui sommes-nous ?</h2>
           <p className="mt-4 text-muted-foreground">
             {site.fullName} ({site.name}) est une entreprise camerounaise pluridisciplinaire basée à Maroua. Notre talent :
@@ -78,23 +86,25 @@ export default function Home() {
             internationales de qualité et de sécurité, avec une politique HSE appliquée à tout notre personnel et à nos
             sous-traitants.
           </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4">
+        </Reveal>
+        <Reveal delay={0.15} className="grid grid-cols-2 gap-4">
           <Image src={asset("/images/realisations/btp-villa-r1.webp")} alt="Villa R+1 construite par C.R.E SARL" width={1280} height={720} className="h-full w-full object-cover" />
           <Image src={asset("/images/nouveau/p03.webp")} alt="Équipe C.R.E SARL sur chantier" width={1600} height={1200} className="h-full w-full object-cover" />
-        </div>
+        </Reveal>
       </section>
 
       {/* Pôles */}
       <section id="activites" className="bg-surface py-20">
         <div className="mx-auto max-w-6xl px-4">
+          <Reveal>
           <h2 className="text-3xl font-bold text-ink">Nos 9 pôles de compétences</h2>
           <p className="mt-2 text-muted-foreground">Chaque pôle a sa page avec le détail des prestations.</p>
-          <div className="mt-10 grid border sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-b [&>*]:border-r">
+          </Reveal>
+          <Reveal delay={0.1} className="mt-10 grid border sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-b [&>*]:border-r">
             {poles.map((p, i) => {
               const Icon = icones[p.id];
               return (
-                <Link key={p.id} href={`/services/${p.id}/`} className={`group block p-6 ${i % 2 ? "bg-white" : "bg-surface"}`}>
+                <Link key={p.id} href={`/services/${p.id}/`} className={`group block p-6 transition duration-300 hover:z-10 hover:-translate-y-1 hover:shadow-lg ${i % 2 ? "bg-white" : "bg-surface"}`}>
                   <Icon className="size-12 text-muted-foreground" strokeWidth={1.25} />
                   <span className="mt-1 block text-sm font-bold text-accent">{p.numero}</span>
                   <h3 className="mt-1 text-lg font-bold text-ink">{p.titre}</h3>
@@ -118,22 +128,23 @@ export default function Home() {
                 </span>
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Aperçu des réalisations */}
       <section className="mx-auto max-w-6xl px-4 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-3xl font-bold text-ink">Nos chantiers récents</h2>
           <Link href="/realisations/" className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-brand-dark hover:brightness-105">
             Toutes les réalisations
           </Link>
-        </div>
+        </Reveal>
+        <Reveal delay={0.1}>
         <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {realisations.slice(0, 4).map((r) => (
             <li key={r.src}>
-              <Link href="/realisations/" className="group block bg-surface">
+              <Link href="/realisations/" className="group block bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <span className="relative block aspect-[3/4] overflow-hidden">
                   <Image src={r.src} alt={r.titre} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />
                 </span>
@@ -145,12 +156,13 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        </Reveal>
       </section>
 
       {/* Chantier en cours */}
       <section className="relative isolate overflow-hidden bg-brand-dark text-white">
         <Image src={asset("/images/news/c04.webp")} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-16">
+        <Reveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-16">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-accent">Chantier en cours</p>
             <h2 className="mt-2 text-3xl font-bold">Suivez l&apos;avancement de notre chantier</h2>
@@ -158,11 +170,12 @@ export default function Home() {
           <Link href="/chantier-en-cours/" className="rounded-full bg-accent px-6 py-3 font-semibold text-brand-dark hover:brightness-105">
             Voir le chantier
           </Link>
-        </div>
+        </Reveal>
       </section>
 
       {/* Références */}
       <section className="mx-auto max-w-6xl px-4 py-20">
+        <Reveal>
         <h2 className="text-3xl font-bold text-brand">Ils nous font confiance</h2>
         <ul className="mt-8 flex flex-wrap items-center gap-6">
           {references.map((r) => (
@@ -177,6 +190,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        </Reveal>
       </section>
 
       {/* CTA

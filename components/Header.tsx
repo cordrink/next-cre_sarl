@@ -5,7 +5,7 @@ import Link from "next/link";
 import { asset, site, telHref } from "@/lib/site";
 import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {Button} from "@/components/ui/button";
 
 const links = [
@@ -18,11 +18,18 @@ const links = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const isActive = (href: string) => pathname.replace(/\/?$/, "/") === href;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <header className={`sticky top-0 z-40 border-b border-black/5 bg-white/90 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}>
+      <div className={`mx-auto flex max-w-6xl items-center justify-between px-4 transition-all duration-300 ${scrolled ? "py-1.5" : "py-3"}`}>
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <Image src={asset("/images/logo-cre.png")} alt="Logo C.R.E" width={56} height={40} priority />
           <span className="leading-tight">

@@ -49,7 +49,7 @@ export function Gallery({ items }: { items: Realisation[] }) {
               transition={{ duration: 0.35, delay: reduce ? 0 : Math.min(i, 8) * 0.04 }}
             >
               <button type="button" onClick={() => setSelected(item)} className="group block w-full text-left">
-              <Card className="gap-0 overflow-hidden rounded-none border-0 bg-surface py-0 shadow-none">
+              <Card className="gap-0 overflow-hidden rounded-none border-0 bg-surface py-0 shadow-none transition duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
                 <CardContent className="relative aspect-[3/4] overflow-hidden p-0">
                   <Image
                     src={item.src}
