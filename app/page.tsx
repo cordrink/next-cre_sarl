@@ -100,7 +100,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-ink">Nos 9 pôles de compétences</h2>
           <p className="mt-2 text-muted-foreground">Chaque pôle a sa page avec le détail des prestations.</p>
           </Reveal>
-          <Reveal delay={0.1} className="mt-10 grid border sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-b [&>*]:border-r">
+          <Reveal delay={0.1} className="mt-10 grid border sm:grid-cols-2 lg:grid-cols-3 [&>*]:border-b [&>*]:border-r">
             {poles.map((p, i) => {
               const Icon = icones[p.id];
               return (
@@ -116,18 +116,21 @@ export default function Home() {
                 </Link>
               );
             })}
-            <div className="relative flex min-h-60 flex-col justify-end bg-brand-dark sm:col-span-2 lg:col-span-3 p-6 text-white">
-              <h3 className="text-2xl font-bold">Un projet à concrétiser ?</h3>
-              <a href={telHref(site.phones[0])} className="mt-4 flex items-center gap-3 font-semibold">
-                <span className="flex size-10 items-center justify-center rounded-full bg-accent text-brand-dark">
-                  <Phone className="size-4" />
-                </span>
-                <span>
-                  <span className="block text-sm font-normal text-white/70">Appelez-nous</span>
-                  {site.phones[0]}
-                </span>
-              </a>
-            </div>
+          </Reveal>
+          <Reveal className="mt-4 flex flex-wrap items-center justify-between gap-4 bg-brand-dark p-6 text-white">
+            <h3 className="text-2xl font-bold">Un projet à concrétiser ?</h3>
+            <a
+              href={telHref(site.phones[0])}
+              className="flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-6 font-semibold text-brand-dark shadow-md transition hover:-translate-y-0.5 hover:bg-white/90"
+            >
+              <span className="flex size-10 items-center justify-center rounded-full bg-brand text-white">
+                <Phone className="size-4" />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-xs font-medium">Appelez-nous</span>
+                {site.phones[0]}
+              </span>
+            </a>
           </Reveal>
         </div>
       </section>
