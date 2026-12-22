@@ -16,9 +16,9 @@ export function Footer() {
           <p className="mt-1 text-sm">{site.fullName}</p>
           <p className="mt-3 text-sm text-accent">{site.tagline}</p>
         </div>
-        <div className="text-sm">
-          <p className="mb-4 font-semibold text-white">Liens Rapide</p>
-          <ul className="list-disc flex flex-col gap-2">
+        <div className="text-sm md:pr-8">
+          <p className="mb-2 border-b border-accent pb-3 text-lg font-semibold text-white">Liens rapides</p>
+          <ul className="flex flex-col [&>*]:border-b [&>*]:border-white/10 [&>*]:py-2.5 [&>*:last-child]:border-b-0">
             <Link href="/" className="block hover:text-white">L&apos;entreprise</Link>
             <Link href="/realisations/" className="block hover:text-white">Réalisations</Link>
             <Link href="/chantier-en-cours/" className="block hover:text-white">Chantier en cours</Link>
@@ -26,8 +26,8 @@ export function Footer() {
           </ul>
         </div>
         <div className="text-sm md:pr-8">
-          <p className="mb-2 font-semibold text-white">Contact</p>
-          <ul className="flex flex-col gap-2">
+          <p className="mb-2 border-b border-accent pb-3 text-lg font-semibold text-white">Contact</p>
+          <ul className="flex flex-col [&>*]:border-b [&>*]:border-white/10 [&>*]:py-2.5 [&>*:last-child]:border-b-0">
             {site.phones.map((p) => (
                 <a key={p} href={telHref(p)} className="flex items-center gap-2 hover:text-white">
                   <Phone className="size-4 shrink-0 text-accent" aria-hidden />
@@ -44,13 +44,13 @@ export function Footer() {
               </svg>
               Facebook
             </a>
-            <p className="mt-2 flex items-start gap-2">
+            <p className="flex items-start gap-2">
               <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               {site.agence}
             </p>
           </ul>
         </div>
-        <Card className={"bg-brand-dark border border-white p-4"}>
+        <Card className="h-fit self-center border border-white bg-brand-dark p-4">
           <CardTitle className="mb-2 font-semibold text-white">Un projet en vue ?</CardTitle>
           <CardDescription className="text-white">Parlons-en : devis gratuit et réponse rapide.</CardDescription>
           <Link href="/contact/" className="block">
