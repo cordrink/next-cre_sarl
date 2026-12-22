@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { poleImages, poles } from "@/lib/poles";
 import { asset, site } from "@/lib/site";
@@ -31,6 +32,7 @@ export default async function ServicePage({ params }: Props) {
     <>
       <PageHero src={asset(poleImages[p.id])} badge={`Pôle ${p.numero}`} titre={p.titre} texte={p.resume} />
       <section className="mx-auto max-w-6xl px-4 py-16">
+        <Reveal>
         <h2 className="text-3xl font-bold text-ink">Nos prestations</h2>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
           {p.prestations.map((s) => (
@@ -45,6 +47,7 @@ export default async function ServicePage({ params }: Props) {
             Demander un devis
           </Link>
         </div>
+        </Reveal>
 
         <h2 className="mt-16 text-2xl font-bold text-ink">Nos autres pôles</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
