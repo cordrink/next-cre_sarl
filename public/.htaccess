@@ -1,0 +1,2 @@
+# Page 404 personnalisée (générée par Next.js dans out/404.html)
+ErrorDocument 404 /404.html
