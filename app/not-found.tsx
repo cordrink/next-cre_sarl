@@ -7,8 +7,8 @@ export const metadata = { title: "Page introuvable" };
 
 export default function NotFound() {
   return (
-    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden bg-brand-dark px-4 py-16">
-      <Image src={asset("/images/nouveau/p13.webp")} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-35" />
+    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden bg-black px-4 py-16">
+      <Image src={asset("/images/nouveau/p13.webp")} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-50" />
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 rounded-3xl bg-white p-8 text-center shadow-xl md:flex-row md:p-12 md:text-left">
         <div className="flex size-36 shrink-0 items-center justify-center rounded-full bg-accent/25 text-brand">
           <TriangleAlert className="size-16" strokeWidth={1.25} />

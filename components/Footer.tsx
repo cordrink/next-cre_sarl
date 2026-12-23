@@ -4,7 +4,7 @@ import "./Footer.css"
 import {Card, CardDescription, CardTitle} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 export function Footer() {
   return (
@@ -50,13 +50,25 @@ export function Footer() {
             </p>
           </ul>
         </div>
-        <Card className="h-fit self-center border border-white bg-brand-dark p-4">
-          <CardTitle className="mb-2 font-semibold text-white">Un projet en vue ?</CardTitle>
+        <div className="flex flex-col gap-3 self-center">
+        <Card className="h-fit gap-2 border border-white bg-brand-dark px-4 py-3">
+          <CardTitle className="font-semibold text-white">Un projet en vue ?</CardTitle>
           <CardDescription className="text-white">Parlons-en : devis gratuit et réponse rapide.</CardDescription>
           <Link href="/contact/" className="block">
             <Button className="w-full">Nous contacter</Button>
           </Link>
         </Card>
+        <Card className="h-fit gap-1 border border-white bg-brand-dark px-4 py-3">
+          <CardTitle className="flex items-center gap-2 font-semibold text-white">
+            <Clock className="size-4 text-accent" aria-hidden /> Horaires d&apos;ouverture
+          </CardTitle>
+          <ul className="text-sm leading-snug text-white">
+            {site.horaires.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </Card>
+        </div>
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs">
         © 2026 {site.name} — RCCM {site.rccm} — NIU {site.niu}

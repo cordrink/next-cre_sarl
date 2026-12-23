@@ -23,7 +23,7 @@ export function HeroSlider({ images }: { images: string[] }) {
           fill
           priority={n === 0}
           sizes="100vw"
-          className={`object-cover transition-opacity duration-1000 ${n === i ? "opacity-35" : "opacity-0"}`}
+          className={`object-cover transition-opacity duration-1000 ${n === i ? "opacity-50" : "opacity-0"}`}
         />
       ))}
     </div>

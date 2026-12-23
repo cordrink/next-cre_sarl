@@ -26,7 +26,7 @@ export default function ContactPage() {
           <Canal icon={Monitor} titre="Demande en ligne" texte="Décrivez votre projet via le formulaire ci-dessous.">
             <a href="#devis" className={pill}>Écrire un message</a>
           </Canal>
-          <Canal icon={Headset} titre="Appelez-nous" texte={site.agence}>
+          <Canal icon={Headset} titre="Appelez-nous" texte={site.horaires.join(" · ")}>
             {site.phones.map((p) => (
               <a key={p} href={telHref(p)} className={pill}>{p}</a>
             ))}

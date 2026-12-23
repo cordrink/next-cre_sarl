@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-brand-dark text-white">
+      <section className="relative isolate overflow-hidden bg-black text-white">
         <HeroSlider images={slides} />
         <div className="mx-auto max-w-6xl px-4 pb-32 pt-24 md:pb-40 md:pt-32">
           <Reveal><p className="text-sm font-semibold uppercase tracking-widest text-accent">{site.tagline}</p></Reveal>
@@ -163,8 +163,8 @@ export default function Home() {
       </section>
 
       {/* Chantier en cours */}
-      <section className="relative isolate overflow-hidden bg-brand-dark text-white">
-        <Image src={asset("/images/news/c04.webp")} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
+      <section className="relative isolate overflow-hidden bg-black text-white">
+        <Image src={asset("/images/news/c04.webp")} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-45" />
         <Reveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-16">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-accent">Chantier en cours</p>

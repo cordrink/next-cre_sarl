@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 // Données structurées pour Google (entreprise locale).
-// TODO client : ajouter geo (latitude/longitude) et openingHours après vérification.
+// TODO client : ajouter geo (latitude/longitude) après vérification.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -45,6 +45,10 @@ const jsonLd = {
   email: site.email,
   address: { "@type": "PostalAddress", streetAddress: "Domayo", addressLocality: "Maroua", addressCountry: "CM" },
   areaServed: "Cameroun",
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "15:00" },
+  ],
   sameAs: [site.facebook],
 };
 
